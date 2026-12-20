@@ -206,6 +206,23 @@ To isolate each factor quantitatively in follow-up work, two controlled ablation
 
 ---
 
-## 8. About Guangzhou LianAn Technology Co., Ltd. (Lian Security)
+## 8. About Guangzhou LianAn Technology Co., Ltd. (Lian Security) & Core Technology Stack
 
-Guangzhou LianAn Technology Co., Ltd. ([https://www.liansecurity.com](https://www.liansecurity.com)), founded in January 2018, focuses on low-level cybersecurity research and automated program analysis, spanning mobile application and firmware reverse engineering, automated vulnerability discovery, software supply-chain security, and threat analysis. **Incinerator**, **Reactor**, and **Sandworm** are proprietary tools developed in-house by Lian Security.
+**Guangzhou LianAn Technology Co., Ltd. (Lian Security)** ([https://www.liansecurity.com](https://www.liansecurity.com)), founded in January 2018, is a cybersecurity R&D company focused on foundational low-level security engineering and automated program analysis. Its core engineering team brings over a decade of experience from leading internet and security organizations across binary reverse engineering, mobile application security, embedded/IoT firmware analysis, and network protocol security.
+
+Committed to building proprietary core analysis engines from the ground up, Lian Security develops solutions for mobile and financial application auditing, IoT/firmware vulnerability discovery, software supply-chain analysis, and AI-native security workflows. The three proprietary systems used throughout this evaluation are:
+
+### 8.1 Incinerator — AI-Native Android Reverse-Engineering Platform
+- **Native Rust Performance**: Built as a standalone native Rust binary with no JVM overhead, engineered to analyze multi-DEX commercial APKs in the hundreds-of-megabytes range without memory blowups.
+- **Targeted Semantic Recovery**: Provides on-demand Java decompilation, Kotlin coroutine state-machine reconstruction, byte-faithful Dalvik disassembly, and full cross-reference indexing (`callers`, field `readers`/`writers`, string and resource xrefs), alongside an embedded Dalvik concrete interpreter for offline decryption of common string-obfuscation schemes.
+- **Agent-Ready MCP Architecture**: Exposes over **160 standardized MCP tools** through a persistent analysis server spanning DEX analysis, native reverse engineering, and dynamic instrumentation, allowing LLM agents to pull exact call graphs and decompiled slices on demand rather than scanning noisy full-APK dumps.
+
+### 8.2 Reactor — Multi-Architecture Binary Reverse-Engineering Engine
+- **Deep Native Code Analysis**: Powering Incinerator's native layer, Reactor analyzes Android `.so` libraries, embedded firmware, and executables across ARM, ARM64, x86, and MIPS. It delivers symbol and string indexing, function discovery, CFG reconstruction, code/data cross-references, disassembly, pseudo-C decompilation, and raw virtual-address memory reads.
+- **Persistent Session Indexing**: Designed for large stripped commercial crypto and security libraries, Reactor caches structural analysis in persistent session storage to serve low-latency interactive queries for both human researchers and autonomous auditing agents.
+
+### 8.3 Sandworm — ROM-Level Android Dynamic Analysis Sandbox
+- **Frida-Free ROM Instrumentation**: Rather than relying on user-space injection frameworks frequently flagged by commercial anti-tamper and anti-debugging checks, Sandworm implements instrumentation directly at the Android ROM level—supporting Java method hooks and native instruction-level hooks with minimal detection surface and high runtime stability.
+- **Automated Unpacking and Network Telemetry**: Features ROM-level DEX unpacking (dumping and repairing runtime DEX images for downstream static analysis in Incinerator), per-app network attribution, DNS tracing, and TLS keylog capture, forming a unified static-to-dynamic analysis workflow.
+
+Explore our public research and open-source releases at [https://github.com/liansecurityOS](https://github.com/liansecurityOS).
